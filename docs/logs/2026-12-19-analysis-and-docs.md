@@ -21,5 +21,5 @@ Docs only. Endpoint behaviour is unchanged.
 
 ## Open issues
 
-- A GitHub personal access token was committed in early history (commits from 2023-08-11, before `token.php` was introduced). It must be revoked on GitHub. Removing it from history needs a history rewrite and force push, which was not done.
+- A GitHub personal access token was committed in early history (commits from 2023-08-11). It was removed from history on 2026-12-20 (see that log). It must still be revoked on GitHub.
 - See "Risks and issues" in `docs/analysis.md`.

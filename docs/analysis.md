@@ -28,7 +28,7 @@ See [architecture.md](architecture.md).
 
 ## Risks and issues
 
-1. **Secret in git history (high).** A GitHub personal access token was hard-coded in `index.php` in the early commits of 2023-08-11 and is still visible in public history. It should be revoked on GitHub. Deleting it from history needs a rewrite and force push.
+1. **Leaked secret (high).** A GitHub personal access token was hard-coded in `index.php` in the early commits of 2023-08-11. On 2026-12-20 it was replaced with `REMOVED_TOKEN` in every commit and `main` was force-pushed, so commit hashes changed. Old copies may still exist outside this repository, so the token must still be revoked on GitHub.
 2. **No error handling.** If `token.php` is missing, PHP stops with a fatal error. If the GitHub call fails or returns no release, the endpoint returns an empty body with HTTP 200, which the theme may misread.
 3. **Working-directory include.** `require_once './token.php'` depends on the current working directory, not on `__DIR__`.
 4. **Unused code.** `$branch` and the `$git` switch are not used for anything.
